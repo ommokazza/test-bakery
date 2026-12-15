@@ -847,10 +847,26 @@ span.outline {
   transition-duration: 0.1s;
 }
 .homepage .home-hero .hero-cta-link:before {
-  content: "\f18e";
-  font-family: FontAwesome;
+  /* Font Awesome 4 "arrow-circle-o-right" glyph, now an SVG mask with the same box as the old text glyph:
+     width = glyph advance 1536/1792 em, height = line-height (1.42857 em), glyph centered vertically */
+  content: "";
+  box-sizing: content-box;
+  width: 0.857143em;
+  height: 1.42857143em;
   font-size: 1.2em;
-  font-weight: 200;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/arrow-circle-o-right.svg");
+  mask-image: url("../img/arrow-circle-o-right.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 50%;
+  mask-position: 0 50%;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
+  -webkit-mask-origin: content-box;
+  mask-origin: content-box;
+  -webkit-mask-clip: content-box;
+  mask-clip: content-box;
   opacity: 0.8;
   padding: 0 1px;
   position: absolute;

@@ -61,7 +61,7 @@ Wagtail 공식 예제 빵집 사이트(2022-04-11, 태그 `legacy-start`)를 Wag
 | 경고까지 보며 테스트 | `<py> -Wa manage.py test tests` |
 | 점검 | `<py> manage.py check` |
 | 빠진 마이그레이션 | `<py> manage.py makemigrations --check --dry-run` |
-| 설치된 판 | `<py> -m pip show wagtail django` (`.venv`는 pip이 없어 `py -3.14 ..\setup\kituv.py pip list -p .venv`) |
+| 설치된 판 | `py -3.14 ..\setup\kituv.py pip list -p .venv312` (두 가상환경 모두 pip이 없다. 키트 uv로 본다) · Python은 `<py> --version` |
 | 기대값이 그대로인지 | `git diff baseline2 -- tests` (비어 있어야 한다). `baseline`과의 차이는 `k5_search.json`의 `bread` 6곳뿐이다(`notes/decisions.md`: 원본의 번호 충돌 버그로 나오던 Bagel을 사람이 뺐다) |
 | 데이터 수 | `<py> manage.py shell -c "…"` (페이지 31 · 이미지 37 · 문서 0 · 문의 제출 1) |
 
