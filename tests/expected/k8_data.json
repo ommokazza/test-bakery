@@ -1,0 +1,272 @@
+{
+  "pages": 31,
+  "live_pages": 31,
+  "images": 37,
+  "documents": 0,
+  "form_submissions": 1,
+  "blog_pages": 6,
+  "bread_pages": 11,
+  "location_pages": 6,
+  "bread_types": 18,
+  "countries": 25,
+  "people": 4,
+  "footer_texts": 1,
+  "page_tree": [
+    [
+      1,
+      "Root",
+      1,
+      "root",
+      true
+    ],
+    [
+      60,
+      "Welcome to the Wagtail Bakery!",
+      2,
+      "home",
+      true
+    ],
+    [
+      3,
+      "Breads",
+      3,
+      "breads",
+      true
+    ],
+    [
+      34,
+      "Anadama",
+      4,
+      "anadama-bread",
+      true
+    ],
+    [
+      35,
+      "Anpan",
+      4,
+      "anpan",
+      true
+    ],
+    [
+      36,
+      "Appam",
+      4,
+      "appam-hoppers",
+      true
+    ],
+    [
+      37,
+      "Arepa",
+      4,
+      "arepa",
+      true
+    ],
+    [
+      39,
+      "Bagel",
+      4,
+      "bagel",
+      true
+    ],
+    [
+      40,
+      "Baguette",
+      4,
+      "baguette-french-stick-french-bread",
+      true
+    ],
+    [
+      42,
+      "Bammy",
+      4,
+      "bammy",
+      true
+    ],
+    [
+      49,
+      "Bazin",
+      4,
+      "bazin",
+      true
+    ],
+    [
+      53,
+      "Bhakri",
+      4,
+      "bhakri",
+      true
+    ],
+    [
+      57,
+      "Black bread",
+      4,
+      "black-bread",
+      true
+    ],
+    [
+      59,
+      "Bolani",
+      4,
+      "bolani",
+      true
+    ],
+    [
+      63,
+      "Locations",
+      3,
+      "locations",
+      true
+    ],
+    [
+      64,
+      "Hof",
+      4,
+      "new-york",
+      true
+    ],
+    [
+      65,
+      "Reykjavik",
+      4,
+      "reykjavik",
+      true
+    ],
+    [
+      66,
+      "Vik",
+      4,
+      "london",
+      true
+    ],
+    [
+      67,
+      "Selfoss",
+      4,
+      "wellington",
+      true
+    ],
+    [
+      78,
+      "Höfn",
+      4,
+      "hofn",
+      true
+    ],
+    [
+      79,
+      "Akranes",
+      4,
+      "akranes",
+      true
+    ],
+    [
+      61,
+      "Blog",
+      3,
+      "blog",
+      true
+    ],
+    [
+      62,
+      "Tracking Wild Yeast",
+      4,
+      "wild-yeast",
+      true
+    ],
+    [
+      68,
+      "Bread and Circuses",
+      4,
+      "bread-circuses",
+      true
+    ],
+    [
+      72,
+      "The Great Icelandic Baking Show",
+      4,
+      "icelandic-baking",
+      true
+    ],
+    [
+      73,
+      "The Joy of (Baking) Soda",
+      4,
+      "joy-baking-soda",
+      true
+    ],
+    [
+      74,
+      "The Greatest Thing Since Sliced Bread",
+      4,
+      "sliced-bread",
+      true
+    ],
+    [
+      77,
+      "Desserts with Benefits",
+      4,
+      "desserts-benefits",
+      true
+    ],
+    [
+      70,
+      "Gallery",
+      3,
+      "gallery",
+      true
+    ],
+    [
+      69,
+      "Contact Us",
+      3,
+      "contact-us",
+      true
+    ],
+    [
+      76,
+      "About",
+      3,
+      "about",
+      true
+    ]
+  ],
+  "image_titles": [
+    "Afghan Bolani",
+    "Akranes",
+    "Anadama_bread",
+    "Appam",
+    "Arepa",
+    "Bagel",
+    "Baguette",
+    "Baking Soda",
+    "Bammies",
+    "Bazin",
+    "Bedouins",
+    "Belgian Waffle",
+    "Bhakri",
+    "Boston Cream Pie",
+    "Breads 1",
+    "Breads 2",
+    "Breads 3",
+    "Breads 4",
+    "Breads 5",
+    "Breads 6",
+    "Bunanpankatori",
+    "Glacier descending near Hof",
+    "Höfn from above",
+    "Image by Sverrir Thorolfsson",
+    "Image by Ævar Guðmundsson",
+    "Lightnin' Hopkins",
+    "Misc Breads",
+    "Muddy Waters",
+    "Old buildings above Vik",
+    "Olivia Ava",
+    "Roberta Johnson",
+    "Rye Bread",
+    "Sandwich Bread",
+    "Soda Bread",
+    "Sprint Crew",
+    "Yeast",
+    "Ølandshvedebrød"
+  ]
+}

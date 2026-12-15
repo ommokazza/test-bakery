@@ -1,0 +1,39 @@
+{
+  "locations": [
+    "/locations/akranes/",
+    "/locations/new-york/",
+    "/locations/hofn/",
+    "/locations/reykjavik/",
+    "/locations/wellington/",
+    "/locations/london/"
+  ],
+  "breads": [
+    "/breads/bolani/",
+    "/breads/black-bread/",
+    "/breads/bhakri/",
+    "/breads/bazin/",
+    "/breads/bammy/",
+    "/breads/baguette-french-stick-french-bread/",
+    "/breads/bagel/",
+    "/breads/arepa/",
+    "/breads/appam-hoppers/",
+    "/breads/anpan/",
+    "/breads/anadama-bread/"
+  ],
+  "blog": [
+    "/blog/tags/baking",
+    "/blog/tags/dessert",
+    "/blog/tags/fermentation",
+    "/blog/tags/fire",
+    "/blog/tags/grain",
+    "/blog/tags/sandwich",
+    "/blog/tags/soda",
+    "/blog/tags/yeast",
+    "/blog/icelandic-baking/",
+    "/blog/desserts-benefits/",
+    "/blog/bread-circuses/",
+    "/blog/joy-baking-soda/",
+    "/blog/sliced-bread/",
+    "/blog/wild-yeast/"
+  ]
+}

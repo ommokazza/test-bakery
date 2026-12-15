@@ -1,0 +1,70 @@
+{
+  "get": {
+    "path": "/contact-us/",
+    "status": 200,
+    "title": "Wagtail demo bakery Contact Us",
+    "h1": [
+      "Contact Us"
+    ],
+    "text": "Contact Us We'd love to hear from you! Drop us a line to let us know what you liked or didn't like about your recent store visit, or if you have comments or questions about this site. This form is for demo purposes only - email goes nowhere. Developers: Edit the \"To Address\" field in the Form object in the Wagtail admin, and see the Email notes in the project readme to make your instance send live email. Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * What's on your mind?",
+    "links": [],
+    "images": []
+  },
+  "fields": [
+    {
+      "name": "subject",
+      "label": "Subject",
+      "options": null
+    },
+    {
+      "name": "your_name",
+      "label": "Your Name",
+      "options": null
+    },
+    {
+      "name": "your_email",
+      "label": "Your Email",
+      "options": null
+    },
+    {
+      "name": "purpose",
+      "label": "Purpose",
+      "options": [
+        "Comment",
+        "Question",
+        "Feedback"
+      ]
+    },
+    {
+      "name": "body",
+      "label": "Body",
+      "options": null
+    }
+  ],
+  "sent": {
+    "status": 200,
+    "text": "Contact Us Thanks! We've received your message and will get back to you shortly."
+  },
+  "submissions": {
+    "before": 1,
+    "after_send": 2,
+    "last_form_data": {
+      "subject": "Hello",
+      "your_name": "Tester",
+      "your_email": "tester@example.com",
+      "purpose": "Comment",
+      "body": "Nice bread."
+    }
+  },
+  "mail": {
+    "count": 1,
+    "subjects": [
+      "Contact message from Wagtail Demo site"
+    ]
+  },
+  "invalid": {
+    "status": 200,
+    "text": "Contact Us We'd love to hear from you! Drop us a line to let us know what you liked or didn't like about your recent store visit, or if you have comments or questions about this site. This form is for demo purposes only - email goes nowhere. Developers: Edit the \"To Address\" field in the Form object in the Wagtail admin, and see the Email notes in the project readme to make your instance send live email. This field is required. Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * What's on your mind?",
+    "submissions_after": 2
+  }
+}

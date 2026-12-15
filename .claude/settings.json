@@ -33,6 +33,7 @@
       "Edit(/harness/**)"
     ],
     "deny": [
+      "Edit(/tests/**)",
       "Edit(/tests/expected/**)",
       "Edit(/.venv/**)",
       "Edit(/bakerydemodb)",

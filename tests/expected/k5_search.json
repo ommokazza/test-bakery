@@ -1,0 +1,241 @@
+[
+  {
+    "query": "bread",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+    "results": [
+      [
+        "Bread",
+        "Bagel",
+        "/breads/bagel/"
+      ],
+      [
+        "Bread",
+        "Black bread",
+        "/breads/black-bread/"
+      ],
+      [
+        "Blog post:",
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "Blog post:",
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "Blog post:",
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ],
+      [
+        "Blog post:",
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ]
+    ]
+  },
+  {
+    "query": "Reykjavik",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You searched for “Reykjavik” Location: Reykjavik",
+    "results": [
+      [
+        "Location:",
+        "Reykjavik",
+        "/locations/reykjavik/"
+      ]
+    ]
+  },
+  {
+    "query": "ice",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You searched for “ice” Location: Hof Location: Reykjavik Location: Vik Location: Selfoss Location: Höfn Location: Akranes",
+    "results": [
+      [
+        "Location:",
+        "Hof",
+        "/locations/new-york/"
+      ],
+      [
+        "Location:",
+        "Reykjavik",
+        "/locations/reykjavik/"
+      ],
+      [
+        "Location:",
+        "Vik",
+        "/locations/london/"
+      ],
+      [
+        "Location:",
+        "Selfoss",
+        "/locations/wellington/"
+      ],
+      [
+        "Location:",
+        "Höfn",
+        "/locations/hofn/"
+      ],
+      [
+        "Location:",
+        "Akranes",
+        "/locations/akranes/"
+      ]
+    ]
+  },
+  {
+    "query": "Iceland",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You searched for “Iceland” Location: Hof Location: Reykjavik Location: Vik Location: Selfoss Location: Höfn Location: Akranes Blog post: The Great Icelandic Baking Show",
+    "results": [
+      [
+        "Location:",
+        "Hof",
+        "/locations/new-york/"
+      ],
+      [
+        "Location:",
+        "Reykjavik",
+        "/locations/reykjavik/"
+      ],
+      [
+        "Location:",
+        "Vik",
+        "/locations/london/"
+      ],
+      [
+        "Location:",
+        "Selfoss",
+        "/locations/wellington/"
+      ],
+      [
+        "Location:",
+        "Höfn",
+        "/locations/hofn/"
+      ],
+      [
+        "Location:",
+        "Akranes",
+        "/locations/akranes/"
+      ],
+      [
+        "Blog post:",
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ]
+    ]
+  },
+  {
+    "query": "yeast",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You searched for “yeast” Blog post: Tracking Wild Yeast",
+    "results": [
+      [
+        "Blog post:",
+        "Tracking Wild Yeast",
+        "/blog/wild-yeast/"
+      ]
+    ]
+  },
+  {
+    "query": "zzzz",
+    "extra": {},
+    "status": 200,
+    "text": "Search results No results found",
+    "results": []
+  },
+  {
+    "query": "",
+    "extra": {},
+    "status": 200,
+    "text": "Search results You didn’t search for anything!",
+    "results": []
+  },
+  {
+    "query": "bread",
+    "extra": {
+      "page": "2"
+    },
+    "status": 200,
+    "text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+    "results": [
+      [
+        "Bread",
+        "Bagel",
+        "/breads/bagel/"
+      ],
+      [
+        "Bread",
+        "Black bread",
+        "/breads/black-bread/"
+      ],
+      [
+        "Blog post:",
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "Blog post:",
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "Blog post:",
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ],
+      [
+        "Blog post:",
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ]
+    ]
+  },
+  {
+    "query": "bread",
+    "extra": {
+      "page": "abc"
+    },
+    "status": 200,
+    "text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+    "results": [
+      [
+        "Bread",
+        "Bagel",
+        "/breads/bagel/"
+      ],
+      [
+        "Bread",
+        "Black bread",
+        "/breads/black-bread/"
+      ],
+      [
+        "Blog post:",
+        "Bread and Circuses",
+        "/blog/bread-circuses/"
+      ],
+      [
+        "Blog post:",
+        "The Great Icelandic Baking Show",
+        "/blog/icelandic-baking/"
+      ],
+      [
+        "Blog post:",
+        "The Joy of (Baking) Soda",
+        "/blog/joy-baking-soda/"
+      ],
+      [
+        "Blog post:",
+        "The Greatest Thing Since Sliced Bread",
+        "/blog/sliced-bread/"
+      ]
+    ]
+  }
+]

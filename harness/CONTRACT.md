@@ -1,7 +1,7 @@
 # 검증 기준 — Wagtail 8.1 · Django 6 · Python 3.12로 올리기
 
 올리기가 끝났을 때 무엇이 참이어야 하는지, 내가 무엇을 돌려 확인하는지, 어디까지 고쳐도 되는지를 올리기 전에 적는다. 요청: `notes/request.md` · 체크리스트: `notes/keep.md` · 문제: `notes/problems.md`.
-이 문서는 3단계(기능 고정)에서 「테스트」 칸을 채우고, 4단계(올리기)에서는 고치지 않는다.
+「테스트」 칸은 3단계(기능 고정)에서 채웠다. 4단계(올리기)에서는 이 문서도 고치지 않는다. 일부러 깨 보기 결과는 `notes/mutation.md`에 있다.
 
 ## 1. 목표 — 올리기가 끝나면 참인 것
 
@@ -20,20 +20,20 @@
 
 | 번호 | 유지할 기능 (keep.md 줄) | 테스트 |
 |---|---|---|
-| K1 | 메뉴: 홈 메뉴 6개와 링크, 375px의 ☰가 메뉴를 연다 | (3단계) |
-| K2 | 블로그: 글 순서 6편, 태그 yeast → 3편, 태그 8개 | (3단계) |
-| K3 | 빵: 빵마다 원산지(Origin)와 종류(Type), 11종 | (3단계) |
-| K4 | 매장: 영업시간과 영업 상태 문구(시각 고정), 6곳 | (3단계) |
-| K5 | 검색: bread · Reykjavik · ice · 없는 말 · 빈 검색 | (3단계) |
-| K6 | 문의: 보내면 감사 화면과 제출 저장(테스트 DB) | (3단계) |
-| K7 | 외부 연동 API: pages 30 · images 37 · documents 0, 항목 이름과 값, limit>20 → 400 | (3단계) |
-| K8 | 데이터: 페이지 31 · 이미지 37 · 문서 0 · 문의 제출 1 | (3단계) |
-| K9 | 홈 구성: 제목 · 빵 4 · 매장 3 · 블로그 6편 순서 | (3단계) |
-| K10 | 갤러리 · 소개가 열린다 | (3단계) |
-| K11 | 없는 주소는 404 화면 | (3단계) |
-| K12 | 원본 동작: `/breads/?page=2` · `?page=99`가 같은 11종 | (3단계) |
-| K13 | 원본 동작: `/sitemap.xml`이 `http://127.0.0.1:8000/…` | (3단계) |
-| K14 | 원본 동작: 매장 slug가 이름과 다름(Hof = `/locations/new-york/`) | (3단계) |
+| K1 | 메뉴: 홈 메뉴 6개와 링크, 375px의 ☰가 메뉴를 연다 | `tests/test_features.py` MenuTests.test_k1_menu_links_and_mobile_toggle |
+| K2 | 블로그: 글 순서 6편, 태그 yeast → 3편, 태그 8개 | `tests/test_features.py` BlogTests.test_k2_blog_order_tags_and_posts |
+| K3 | 빵: 빵마다 원산지(Origin)와 종류(Type), 11종 | `tests/test_features.py` BreadTests.test_k3_breads_origin_and_type |
+| K4 | 매장: 영업시간과 영업 상태 문구(시각 고정), 6곳 | `tests/test_features.py` LocationTests.test_k4_locations_hours_and_open_state_at_frozen_times |
+| K5 | 검색: bread · Reykjavik · ice · 없는 말 · 빈 검색 | `tests/test_features.py` SearchTests.test_k5_search_results |
+| K6 | 문의: 보내면 감사 화면과 제출 저장(테스트 DB) | `tests/test_features.py` ContactTests.test_k6_contact_form_thanks_and_saved_submission |
+| K7 | 외부 연동 API: pages 30 · images 37 · documents 0, 항목 이름과 값, limit>20 → 400 | `tests/test_features.py` ApiTests.test_k7_api_pages_images_documents |
+| K8 | 데이터: 페이지 31 · 이미지 37 · 문서 0 · 문의 제출 1 | `tests/test_features.py` DataTests.test_k8_data_counts_and_page_tree |
+| K9 | 홈 구성: 제목 · 빵 4 · 매장 3 · 블로그 6편 순서 | `tests/test_features.py` OtherScreensTests.test_k9_home_composition |
+| K10 | 갤러리 · 소개가 열린다 | `tests/test_features.py` OtherScreensTests.test_k10_gallery_and_about |
+| K11 | 없는 주소는 404 화면 | `tests/test_features.py` OtherScreensTests.test_k11_unknown_address_shows_404 |
+| K12 | 원본 동작: `/breads/?page=2` · `?page=99`가 같은 11종 | `tests/test_features.py` BreadTests.test_k12_breads_paging_is_the_originals_behaviour |
+| K13 | 원본 동작: `/sitemap.xml`이 `http://127.0.0.1:8000/…` | `tests/test_features.py` OtherScreensTests.test_k13_sitemap_uses_the_site_record_host_is_the_originals_behaviour |
+| K14 | 원본 동작: 매장 slug가 이름과 다름(Hof = `/locations/new-york/`) | `tests/test_features.py` LocationTests.test_k14_slugs_do_not_match_names_is_the_originals_data |
 
 ## 3. 완료 기준 — 내가 돌릴 명령과 기대하는 결과
 

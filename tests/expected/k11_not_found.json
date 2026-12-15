@@ -1,0 +1,24 @@
+{
+  "missing": {
+    "path": "/this-page-does-not-exist/",
+    "status": 404,
+    "title": "Wagtail demo bakery",
+    "h1": [
+      "Page not found"
+    ],
+    "text": "Page not found Sorry, this page could not be found.",
+    "links": [],
+    "images": []
+  },
+  "location_by_name": {
+    "path": "/locations/hof/",
+    "status": 404,
+    "title": "Wagtail demo bakery",
+    "h1": [
+      "Page not found"
+    ],
+    "text": "Page not found Sorry, this page could not be found.",
+    "links": [],
+    "images": []
+  }
+}
