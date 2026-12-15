@@ -1063,3 +1063,19 @@ span.outline {
     float:right;
     width: 50%;
 }
+
+/* Icons: inline SVG replacing Font Awesome 4 (sizes match the original font icons) */
+.icon-stack {
+  display: inline-block;
+  width: 2em;
+  height: 2em;
+  font-size: 1.33333em;
+  vertical-align: middle;
+}
+.icon-home {
+  display: inline-block;
+  width: 0.92857em;
+  height: 1em;
+  vertical-align: -0.14286em;
+  fill: currentColor;
+}

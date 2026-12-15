@@ -19,3 +19,10 @@
 | 2026-12-15 | 태그 링크는 `follow=True`로 따라간다 | 원본 링크가 끝에 `/`가 없어 301을 돌려준다. 브라우저는 따라가므로 테스트도 따라가야 유저가 보는 결과다 |
 | 2026-12-15 | 테스트에서 ☰의 실제 열림은 보지 않는다(마크업 연결까지) | 테스트 클라이언트는 JS를 돌리지 않는다. 5단계에 Playwright로 사람이 본다 |
 | 2026-12-15 | 베이스라인 커밋에서 `Edit(/tests/**)`를 deny에 더해 `tests/`를 잠근다 | 3부에서 사용자가 고른 구멍 막기(베이스라인 뒤 `tests/` 잠금) |
+| 2026-12-15 | 예제 데이터(fixture)를 새 판에 맞게 고친다: 모델 이름 2개, `permission_type`→`permission` 자연 키 6곳, 페이지 31개에 `locale: 1` | 새 판에서는 `loaddata`가 통과하지 못한다(gap.md N1~N3). 데이터 값은 바꾸지 않고 형식만 바꿨다. 이 fixture는 `load_initial_data`와 테스트가 같이 쓴다 |
+| 2026-12-15 | 모델 5개(`People` · `FooterText` · `Country` · `BreadIngredient` · `BreadType`)의 `@register_snippet`을 지우고 `wagtail_hooks.py`의 `SnippetViewSetGroup` 두 개로만 등록한다 | 같은 모델을 두 번 등록하면 충돌한다. 원본에서는 스니펫 메뉴와 modeladmin 메뉴 양쪽에 보이던 것이 새 판에서는 「Bread Categories」 · 「Bakery Misc」 안에만 보인다(관리 화면은 범위 밖) |
+| 2026-12-15 | 관리자 메뉴 아이콘을 `fa-suitcase`→`folder-open-inverse`, `fa-users`→`group`, `fa-cutlery`→`cogs`로 바꾼다. 블록 아이콘은 `fa-quote-left`→`openquote`, `fa-paragraph`→`pilcrow`, `fa-s15`→`media` | Wagtail 내장 SVG 아이콘 중 가장 가까운 것. 8.1에는 식기(cutlery) 아이콘이 없다 |
+| 2026-12-15 | 화면 아이콘은 `templates/includes/icons.html`의 `<symbol>` 모음(FontAwesome 4.7 글꼴 파일의 글리프 경로 그대로)을 쓰고, 크기는 원본 측정값(푸터 2em 정사각, 원 지름 1.714em, 홈 아이콘 13×14px)에 맞춘다 | 모양을 새로 그리면 화면이 달라진다. 원본 글리프 경로를 그대로 옮기면 캡처 비교에서 같다. 글꼴 라이선스는 SIL OFL 1.1 |
+| 2026-12-15 | `main.js`는 ☰ 접기(높이 전환 포함)와 드롭다운만 한다. Esc는 포커스가 드롭다운 안일 때만 닫는다 | 원본(bootstrap.js 3.3.7)과 같은 클래스 · aria 변화를 낸다. 같은 측정으로 확인함(375px ☰: 높이 337px, 열림 · 닫힘 상태 모두 일치) |
+| 2026-12-15 | 새 마이그레이션 4개(`base 0007` `blog 0004` `breads 0004` `locations 0005`)를 만든다. 옛 마이그레이션은 import 경로만 고친다 | 블록 아이콘 · StreamField 정의 · 새 판의 필드 정의가 바뀌었다. 복사본 DB에 올려 64개가 오류 없이 적용됨을 확인 |
+| 2026-12-15 | K5 검색 기대값에서 `bread`의 `Bagel`을 뺀다(사용자가 고름: 기대값을 고친다). 고친 곳: `tests/expected/k5_search.json`의 `bread` 3건(`page` 없음 · 2 · abc)의 `text`와 `results` 6곳 | 원본(2.16)은 이미지 색인 항목을 번호만으로 페이지에 이어(이미지 pk 39 「Rye Bread」 ↔ 페이지 pk 39 `Bagel`) 본문에 「bread」가 없는 Bagel을 결과에 냈다(gap.md N7). 새 판 결과가 맞다. 사람이 `fix_k5_expected.py`로 직접 고쳤고, 스크립트는 바뀌는 곳이 정확히 6곳일 때만 쓰며 복사본의 결과가 새 판의 실제 출력과 같음을 먼저 확인했다 |

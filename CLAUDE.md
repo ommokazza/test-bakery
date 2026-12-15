@@ -16,10 +16,10 @@ Wagtail 공식 예제 빵집 사이트(2022-04-11, 태그 `legacy-start`)를 Wag
 | 용도 | 가상환경 Python(PowerShell) | Git Bash |
 |---|---|---|
 | 원본(Python 3.10 · Wagtail 2.16) — **읽기 전용** | `.\.venv\Scripts\python.exe` | `.venv/Scripts/python.exe` |
-| 목표(Python 3.12 · Wagtail 8.1) — 올릴 때 만든다 | `.\.venv312\Scripts\python.exe` | `.venv312/Scripts/python.exe` |
+| 목표(Python 3.12 · Wagtail 8.1 · Django 6.0) — **지금 쓰는 판**(2026-12-15에 올림, 설치 목록은 `harness/target-freeze.txt`) | `.\.venv312\Scripts\python.exe` | `.venv312/Scripts/python.exe` |
 
-- 서버: `.\.venv\Scripts\python.exe manage.py runserver 8040`(원본) → http://127.0.0.1:8040/ . 올린 뒤에는 `.venv312`로 같은 포트에 켠다. 0.0.0.0에는 켜지 않는다.
-- 테스트(Django 기본 러너): `.\.venv\Scripts\python.exe manage.py test tests` — 올린 뒤에는 `.venv312`
+- 서버: `.\.venv312\Scripts\python.exe manage.py runserver 8040` → http://127.0.0.1:8040/ . 0.0.0.0에는 켜지 않는다. 작업본 DB는 새 판으로 올라가 있어서 옛 `.venv`로는 이 코드가 돌지 않는다(원본 비교가 필요하면 `git archive legacy-start`로 scratchpad에 꺼내 쓴다).
+- 테스트(Django 기본 러너): `.\.venv312\Scripts\python.exe manage.py test tests`
 - 점검: `manage.py check` · `manage.py makemigrations --check --dry-run`
 - 패키지 설치와 가상환경 만들기는 키트의 uv를 쓴다: `py -3.14 ..\setup\kituv.py pip install -p <가상환경> …` · `py -3.14 ..\setup\kituv.py venv -p ..\.tools\python\cpython-3.12.16-windows-x86_64-none\python.exe .venv312`. 키트의 `.tools\`는 읽기만 한다.
 - 작업본 DB는 `bakerydemodb`(git이 무시한다). 올리기 전의 복사본은 저장소 밖 `..\bakerydemodb.before`다.
@@ -62,7 +62,7 @@ Wagtail 공식 예제 빵집 사이트(2022-04-11, 태그 `legacy-start`)를 Wag
 | 점검 | `<py> manage.py check` |
 | 빠진 마이그레이션 | `<py> manage.py makemigrations --check --dry-run` |
 | 설치된 판 | `<py> -m pip show wagtail django` (`.venv`는 pip이 없어 `py -3.14 ..\setup\kituv.py pip list -p .venv`) |
-| 기대값이 그대로인지 | `git diff baseline -- tests/expected` (비어 있어야 한다) |
+| 기대값이 그대로인지 | `git diff baseline2 -- tests` (비어 있어야 한다). `baseline`과의 차이는 `k5_search.json`의 `bread` 6곳뿐이다(`notes/decisions.md`: 원본의 번호 충돌 버그로 나오던 Bagel을 사람이 뺐다) |
 | 데이터 수 | `<py> manage.py shell -c "…"` (페이지 31 · 이미지 37 · 문서 0 · 문의 제출 1) |
 
 ## 보고 형식

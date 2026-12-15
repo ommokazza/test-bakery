@@ -80,3 +80,17 @@
 - `PageChooserPanel`은 새 경로에서 그대로 쓸 수 있다 → `FieldPanel`로 바꿀 대상에서 뺀다(C3).
 - `Query` 모델이 `search_promotions`로 옮겨졌다 → 계획에 없던 수정 지점이다(C6).
 - 교안의 「Pillow 9.5에는 Python 3.12용 설치 파일이 없다」는 PyPI 기록과 다르다(P3).
+
+## 7. 4단계(올리기) 중 새로 알게 된 것 — 2단계 분석에 없던 항목
+
+| # | 항목 | 근거(명령 · 파일) | 영향 · 처리 | 상태 |
+|---|---|---|---|---|
+| N1 | 예제 데이터 `base/fixtures/bakerydemo.json`이 새 판과 맞지 않음 ① `wagtailsearch.query` · `querydailyhits` 모델 이름 | `manage.py test` → `LookupError: App 'wagtailsearch' doesn't have a 'query' model` | `wagtailsearchpromotions.*`로 이름만 바꿈(3+3건) | 확인 |
+| N2 | 같은 fixture ② `wagtailcore.grouppagepermission`의 `permission_type`(문자열)이 `permission`(auth.Permission 외래키)으로 바뀜 | `GroupPagePermission has no field named 'permission_type'`; `wagtail/migrations/0086_populate_grouppagepermission_permission.py` | `add→add_page`, `edit→change_page`, `publish→publish_page`, `lock→lock_page`. 번호에 의존하지 않도록 자연 키 `["add_page","wagtailcore","page"]` 6곳 | 확인 |
+| N3 | 같은 fixture ③ 페이지에 필수 필드 `locale`이 생김 | `NOT NULL constraint failed: wagtailcore_page.locale_id` | 페이지 31개에 `"locale": 1` 추가(새 판 마이그레이션이 `en` 로케일 pk 1을 만든다. 복사본 DB에서 `[(1,'en')]` 확인) | 확인 |
+| N4 | fixture 필드를 새 모델과 한 번에 대조 | scratchpad `Page.search_fields` 대조 스크립트: 새로 필수가 된 필드는 `wagtailcore.page.locale` 하나뿐, 알 수 없는 필드는 N1 · N2뿐 | 더 고칠 곳 없음 | 확인 |
+| **N5** | **검색 질의 기록이 올리는 동안 사라진다(지워지는 데이터)** | 복사본 DB 올리기: `wagtailsearch_query` 8건 → 올린 뒤 `Query.objects.count()` 0. `wagtail/contrib/search_promotions/migrations/0004_copy_queries.py`는 Wagtail 6.0부터 `operations = []`이고, 주석에 「`wagtailsearch` 0008이 `Query` 테이블을 지우므로 올린 뒤에는 복사할 수 없다. Wagtail 5를 거치지 않은 프로젝트는 데이터를 잃는다」는 취지가 적혀 있음 | 실제 DB를 올리기 **전에** `wagtailsearch_query` · `wagtailsearch_querydailyhits`를 빼 두고, 올린 뒤 `wagtailsearchpromotions`의 두 테이블에 다시 넣는다(5절 순서에 넣을 것). 유저 화면에는 보이지 않는 기록이지만 관리 화면의 「인기 검색어」에 쓰인다(추측) | 확인 |
+| N6 | 작업본 DB의 검색 질의 8건 가운데 5건(`bread` `ice` `reykjavik` `iceland` `zzzz`)은 1단계에서 내가 검색을 시험하며 생긴 것 | 작업본 DB 조회: `chocolate`(원래 3건: chocolate · london · circus) 뒤에 4~8번 | 검색은 `Query.add_hit()`로 DB에 기록한다. CLAUDE.md는 문의 POST만 막고 있어서 검색 GET의 기록은 놓쳤다. 원래 3건만 되돌릴지는 사용자가 정한다 | 확인 |
+| **N7** | **검색 "bread"의 결과가 원본과 다르다: 원본만 `Bagel`이 나온다** | 원본(2.16) 테스트 DB 조회: `BreadPage.objects.live().search("bread")` → `['Bagel','Black bread']`, 그런데 `Bagel`의 색인 항목(`content_type=breadpage, object_id=39`)에는 본문이 비었고 제목이 `Bagel`뿐. 색인 `MATCH 'bread'`는 breadpage 중 `Black bread`만 맞춘다. 이미지 pk 39는 `Rye Bread`, 페이지 pk 39는 `Bagel` | 원본의 SQLite 검색이 **다른 모델(이미지)의 색인 항목을 번호(object_id)만으로 페이지에 잇는 버그**로 보인다(이미지 24 · 25 · 26도 「bread」를 담지만 같은 번호의 페이지가 없거나 빵이 아니라 걸러짐). 8.1은 `Bagel`을 내지 않는다. 같은 K5의 다른 검색어(Reykjavik · ice · Iceland · yeast · zzzz · 빈 검색)는 일치 | 확인(색인 조회) · 버그라는 해석은 추측 |
+| N8 | `wagtailadmin.W003` 경고: `WAGTAILADMIN_BASE_URL` 미정의 | `manage.py check` | 관리 화면 알림 메일 링크용 설정. 유저 화면과 무관. 넣을지는 사용자가 정한다 | 확인 |
+| N9 | 이 데이터에는 하위 메뉴가 있는 항목이 없어 드롭다운이 그려지지 않는다 | 홈 HTML에 `has-submenu` 0건 | 그래도 바닐라 JS 드롭다운을 scratchpad 복사본(글 2개를 메뉴에 노출)에서 원본과 같은 측정으로 견주어 일치함 | 확인 |
